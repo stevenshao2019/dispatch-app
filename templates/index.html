@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>派工管理系统</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <h1>派工管理系统</h1>
+    <button class="btn btn-primary" onclick="showForm()">+ 新建派工</button>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" data-status="">全部</button>
+    <button class="filter-btn" data-status="pending">待处理</button>
+    <button class="filter-btn" data-status="in_progress">进行中</button>
+    <button class="filter-btn" data-status="completed">已完成</button>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜索标题/负责人..." oninput="renderOrders()">
+    </div>
+  </div>
+
+  <div id="orderList" class="order-list"></div>
+</div>
+
+<div id="modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <span class="close" onclick="closeForm()">&times;</span>
+    <h2 id="formTitle">新建派工</h2>
+    <form id="orderForm" onsubmit="saveOrder(event)">
+      <input type="hidden" id="orderId" value="">
+      <div class="form-group">
+        <label>任务标题 *</label>
+        <input type="text" id="title" required placeholder="输入任务标题">
+      </div>
+      <div class="form-group">
+        <label>负责人</label>
+        <input type="text" id="assignee" placeholder="输入负责人姓名">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>优先级</label>
+          <select id="priority">
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+            <option value="urgent">紧急</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>状态</label>
+          <select id="status">
+            <option value="pending">待处理</option>
+            <option value="in_progress">进行中</option>
+            <option value="completed">已完成</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>任务描述</label>
+        <textarea id="description" rows="3" placeholder="输入任务描述"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeForm()">取消</button>
+        <button type="submit" class="btn btn-primary">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
